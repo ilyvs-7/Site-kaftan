@@ -727,8 +727,12 @@ main {
 .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  /* Marge assez grande pour les jambages (g, p) et les accents, qui
+     seraient sinon coupés par le masque de l'animation d'apparition. */
+  padding-top: 0.14em;
+  padding-bottom: 0.3em;
+  margin-top: -0.14em;
+  margin-bottom: -0.3em;
 }
 
 .line > span {
