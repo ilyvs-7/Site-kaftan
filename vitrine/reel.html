@@ -131,6 +131,7 @@ function render(t){
 }
 const tile=`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='144' viewBox='0 0 96 144'><g fill='none' stroke='#f6f1e8' stroke-width='1.6'><path d='M48 0C48 36 0 36 0 72S48 108 48 144M48 0C48 36 96 36 96 72S48 108 48 144'/><circle cx='48' cy='72' r='3'/><circle cx='0' cy='0' r='3'/><circle cx='96' cy='0' r='3'/><circle cx='0' cy='144' r='3'/><circle cx='96' cy='144' r='3'/></g></svg>`;
 document.getElementById('pat').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+if(location.hash==='#pro'){const o=document.getElementById('outro');o.querySelector('.big').innerHTML='Votre marque mérite<br>un site comme celui-ci';o.querySelector('.sub').textContent='Site vitrine réalisé pour JOLYA CAFTAN · Lien en bio';}
 window.TOTAL=TOTAL;window.render=render;
 document.querySelectorAll('#outro g path').forEach(p=>{p.classList.add('l');p.style.strokeDasharray=400});
 render(0);
