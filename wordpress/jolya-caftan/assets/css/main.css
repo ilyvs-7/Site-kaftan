@@ -4786,3 +4786,8 @@ p {
   fill: currentColor;
   stroke: none;
 }
+
+/* Pied de page : une adresse e-mail longue revient à la ligne au lieu de déborder. */
+.site-footer__nav a {
+  overflow-wrap: anywhere;
+}
