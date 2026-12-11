@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Reel savoir-faire</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d0a07;color:#f6f1e8;font-family:'DM Sans',sans-serif}
+.sc{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 80% 55% at 50% 50%,#2a2117,#0d0a07 75%)}
+.k{position:absolute;left:70px;right:70px;top:250px;text-align:center;color:#dcc391;font-size:34px;margin:0}
+.h{position:absolute;left:50px;right:50px;top:305px;text-align:center;font:500 88px/1.02 'Cormorant Garamond',serif;letter-spacing:-.02em;margin:0}
+.fill{position:absolute;inset:0}
+.pat{position:absolute;inset:0;opacity:.16}
+/* 1 accroche */
+#s1 .big{position:absolute;left:40px;right:40px;top:640px;text-align:center;font:500 170px/.95 'Cormorant Garamond',serif;letter-spacing:-.03em;margin:0}
+#s1 .sub{position:absolute;left:60px;right:60px;top:1060px;text-align:center;font-size:40px;color:rgba(246,241,232,.88)}
+#s1 .tag{position:absolute;left:0;right:0;top:560px;text-align:center;color:#dcc391;font-size:34px}
+/* 2 détourage */
+.card{position:absolute;left:190px;top:520px;width:700px;height:1000px;border-radius:34px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.card img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#after{position:absolute;inset:0}
+#after .co{position:absolute;left:50%;bottom:40px;height:900px;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+#wipe{position:absolute;top:0;bottom:0;width:4px;background:#dcc391;box-shadow:0 0 24px #dcc391}
+.lab{position:absolute;top:24px;padding:12px 22px;border-radius:999px;font-size:26px;background:rgba(13,10,7,.7)}
+.cap{position:absolute;left:70px;right:70px;top:1560px;text-align:center;font-size:34px;color:rgba(246,241,232,.85);margin:0}
+/* 3 univers */
+.grid{position:absolute;left:60px;top:520px;width:960px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;height:470px;border-radius:24px;overflow:hidden}
+.tile img{position:absolute;left:50%;bottom:58px;height:350px;transform:translateX(-50%)}
+.tile svg{position:absolute;left:10%;top:5%;width:80%;height:82%}
+.tile span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:500 26px/1 'Cormorant Garamond',serif}
+/* 5 boutique */
+.shot{position:absolute;left:60px;top:520px;width:960px;height:498px;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.list{position:absolute;left:110px;right:80px;top:1090px;margin:0;padding:0;list-style:none}
+.list li{display:flex;align-items:center;gap:26px;font-size:38px;padding:16px 0;border-bottom:1px solid rgba(246,241,232,.15)}
+.list b{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid #dcc391;display:grid;place-items:center;color:#0d0a07;font-size:28px}
+/* 6 fin */
+#s6 .big{position:absolute;left:50px;right:50px;top:620px;text-align:center;font:500 110px/1.02 'Cormorant Garamond',serif;margin:0}
+#s6 .sub{position:absolute;left:60px;right:60px;top:930px;text-align:center;font-size:38px;color:#dcc391}
+#s6 .cta{position:absolute;left:150px;right:150px;top:1080px;text-align:center;font-size:40px;padding:34px;border:2px solid #f6f1e8;border-radius:999px}
+</style>
+
+<section class="sc" id="s1"><div class="fill" id="hookBg"></div><div class="pat" id="hookPat"></div>
+  <p class="tag">Projet · site vitrine e-commerce</p>
+  <h1 class="big">8 caftans,<br>8 univers</h1>
+  <p class="sub">Design et création du site<br>JOLYA CAFTAN</p></section>
+
+<section class="sc" id="s2"><p class="k">01 · Détourage des photos</p><h2 class="h">Le caftan sort<br>de sa photo</h2>
+  <div class="card"><img class="ph" src="img/majorelle-photo.webp" alt="">
+    <div id="after"><div class="fill" style="background:radial-gradient(ellipse 80% 60% at 50% 45%,#2b5fb8,#123c8c 60%,#0a2456)"></div><div class="pat" id="detPat"></div><img class="co" src="img/majorelle.webp" alt=""></div>
+    <div id="wipe"></div><span class="lab" style="left:24px">Avant</span><span class="lab" id="labA" style="right:24px">Après</span></div>
+  <p class="cap">Fond retiré, caftan posé sur son propre décor</p></section>
+
+<section class="sc" id="s3"><p class="k">02 · Direction artistique</p><h2 class="h">Un univers<br>par modèle</h2>
+  <div class="grid" id="grid"></div><p class="cap">Couleur, motif et arche propres à chaque caftan</p></section>
+
+<section class="sc" id="s5"><p class="k">05 · Boutique complète</p><h2 class="h">Une vraie boutique<br>en ligne</h2>
+  <div class="shot"><img id="shotA" src="img/pf-fiche.jpg" alt="" style="position:absolute;inset:0"><img id="shotB" src="img/pf-location.jpg" alt="" style="position:absolute;inset:0;opacity:0"></div>
+  <ul class="list" id="list"><li><b>✓</b>Achat ou location en un clic</li><li><b>✓</b>Panier et paiement WooCommerce</li><li><b>✓</b>Formulaire de location en 3 étapes</li><li><b>✓</b>Back-office simple pour la cliente</li></ul></section>
+
+<section class="sc" id="s6"><h2 class="big">Votre marque mérite<br>un site comme celui-ci</h2>
+  <p class="sub">Web design · WordPress · E-commerce</p>
+  <p class="cta">Écris-moi « SITE » en message privé</p></section>
+
+<script src="motifs.js"></script>
+<script>
+const C=[['nuit','Nuit Royale','#0f1a3d'],['emeraude','Émeraude','#0d4a38'],['majorelle','Majorelle','#123c8c'],['jade','Jade','#0f5c58'],['grenat','Grenat','#6c1324'],['fuchsia','Fuchsia','#86124f'],['safran','Safran','#a6401a'],['lilas','Lilas','#56528f']];
+const $=id=>document.getElementById(id);
+const M=k=>JOLYA_MOTIFS[k];
+const arch='<svg viewBox="0 0 100 136" preserveAspectRatio="none"><path d="M6 136V60C0 38 18 12 50 2C82 12 100 38 94 60V136" fill="none" stroke="#dcc391" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+$('grid').innerHTML=C.map(c=>`<div class="tile" style="background:radial-gradient(ellipse 80% 60% at 50% 45%,color-mix(in srgb,${c[2]} 80%,#fff 15%),${c[2]} 65%)"><div class="pat" data-k="${c[0]}"></div>${arch}<img src="img/${c[0]}.webp" alt=""><span>${c[1]}</span></div>`).join('');
+document.querySelectorAll('[data-k]').forEach(el=>{const m=M(el.dataset.k);el.style.backgroundImage=m.url;el.style.backgroundSize=m.w*.8+'px '+m.h*.8+'px'});
+const dp=$('detPat');dp.style.backgroundImage=M('majorelle').url;
+const tiles=[...document.querySelectorAll('.tile')],lis=[...document.querySelectorAll('.list li')];
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const io=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+// scènes : [id, début, fin]
+const S=[['s1',0,2.6],['s2',2.6,6.8],['s3',6.8,10.8],['s5',10.8,15.8],['s6',15.8,19.3]];
+const TOTAL=19.3;
+function vis(id,a,b,t){const el=$(id);const o=Math.min(ease((t-a)/.35),1-ease((t-(b-.3))/.3));el.style.opacity=id==='s6'?ease((t-a)/.4):Math.max(0,o);return t-a}
+function render(t){
+ // 1 accroche : couleurs et motifs qui défilent
+ let u=vis('s1',0,2.6,t);
+ const ci=Math.min(7,Math.floor(Math.max(0,u)/.3)),c=C[ci];
+ $('hookBg').style.background=`radial-gradient(ellipse 80% 60% at 50% 48%,color-mix(in srgb,${c[2]} 80%,#fff 14%),${c[2]} 60%,color-mix(in srgb,${c[2]} 60%,#000) 100%)`;
+ const hp=$('hookPat');if(hp.dataset.k!==c[0]){hp.style.backgroundImage=M(c[0]).url;hp.dataset.k=c[0]}
+ document.querySelector('#s1 .big').style.transform=`scale(${1.08-.08*ease(u/1)})`;
+ // 2 détourage : balayage avant / après
+ u=vis('s2',2.6,6.8,t);
+ const w=io((u-.9)/1.7);
+ $('after').style.clipPath=`inset(0 0 0 ${100-100*w}%)`;
+ $('wipe').style.left=`calc(${100-100*w}% - 2px)`;$('wipe').style.opacity=w>0&&w<1?1:0;
+ document.querySelector('#after .co').style.transform=`translateX(-50%) translateY(${-24*ease((u-2.6)/1)}px)`;
+ // 3 univers : tuiles qui apparaissent
+ u=vis('s3',6.8,10.8,t);
+ tiles.forEach((el,j)=>{const e=ease((u-.5-j*.13)/.5);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*40}px) scale(${.92+.08*e})`});
+ // 5 boutique : deux captures et une liste qui se coche
+ u=vis('s5',10.8,15.8,t);
+ const sa=ease(u/.5),sb=ease((u-2.4)/.5);$('shotA').style.opacity=sa*(1-sb);$('shotA').style.transform=`translateX(${(1-sa)*60-sb*60}px)`;$('shotB').style.opacity=sb;$('shotB').style.transform=`translateX(${(1-sb)*60}px)`;
+ lis.forEach((li,j)=>{const e=ease((u-.6-j*.65)/.4);li.style.opacity=.25+.75*e;li.querySelector('b').style.background=e>.5?'#dcc391':'transparent'});
+ // 6 fin
+ u=vis('s6',15.8,19.3,t);
+ document.querySelector('#s6 .big').style.transform=`translateY(${(1-ease(u/.8))*30}px)`;
+ document.querySelector('#s6 .cta').style.opacity=ease((u-.9)/.5);
+ document.querySelector('#s6 .sub').style.opacity=ease((u-.5)/.5);
+}
+window.TOTAL=TOTAL;window.render=render;render(0);
+</script>
