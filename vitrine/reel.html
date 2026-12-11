@@ -7,7 +7,7 @@
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0d10;color:#f6f1e8;font-family:'DM Sans',sans-serif}
 #st{position:absolute;inset:0;overflow:hidden}
 #bg{position:absolute;inset:0}
-#pat{position:absolute;inset:0;background-size:96px 144px;opacity:.13;-webkit-mask-image:radial-gradient(ellipse 46% 36% at 50% 47%,transparent 52%,#000 92%);mask-image:radial-gradient(ellipse 46% 36% at 50% 47%,transparent 52%,#000 92%)}
+.pat{position:absolute;inset:0;opacity:0;-webkit-mask-image:radial-gradient(ellipse 46% 36% at 50% 47%,transparent 52%,#000 92%);mask-image:radial-gradient(ellipse 46% 36% at 50% 47%,transparent 52%,#000 92%)}
 #ray{position:absolute;left:140px;width:800px;top:0;height:1460px;background:linear-gradient(180deg,rgba(255,236,200,.22),rgba(255,236,200,.05) 70%,rgba(255,236,200,0));clip-path:polygon(41% 0,59% 0,100% 100%,0 100%)}
 #arch{position:absolute;left:170px;top:372px;width:740px;height:1010px;overflow:visible}
 #podium{position:absolute;left:220px;top:1326px;width:640px;height:90px;overflow:visible}
@@ -39,7 +39,7 @@ h1{font:500 112px/1 'Cormorant Garamond',serif;letter-spacing:-.02em;margin:0}
 </style>
 <div id="st">
   <div id="bg"></div>
-  <div id="pat"></div>
+  <div class="pat" id="patA"></div><div class="pat" id="patB"></div>
   <div id="ray"></div>
   <svg id="arch" viewBox="0 0 100 136" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="niche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".7" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
@@ -68,11 +68,12 @@ h1{font:500 112px/1 'Cormorant Garamond',serif;letter-spacing:-.02em;margin:0}
   <svg viewBox="0 0 100 100"><g fill="none" stroke="#dcc391" stroke-linejoin="round"><path d="M24 92V50C18 36 26 16 50 6C74 16 82 36 76 50V92" stroke-width="1.6"/><path d="M31 92V53C27 42 33 26 50 18C67 26 73 42 69 53V92" stroke-width=".9"/><path d="M18 92H82" stroke-width="1.2"/></g><path fill="#dcc391" class="Jf"/></svg>
   <p class="big">Vente &amp; location<br>de caftans</p><div class="sub">Lien en bio</div>
 </div>
+<script src="motifs.js"></script>
 <script>
 const J="M56.62 43.64Q56.74 43.64 56.74 43.88Q56.74 44.12 56.62 44.12Q55.46 44.12 54.86 44.36Q54.26 44.6 54.06 45.2Q53.86 45.8 53.86 46.96V69.44Q53.86 73.48 51.94 75.92Q50.02 78.36 46.34 78.36Q44.94 78.36 44.1 77.84Q43.26 77.32 43.26 76.44Q43.26 75.8 43.64 75.34Q44.02 74.88 44.82 74.88Q45.62 74.88 46.04 75.28Q46.46 75.68 46.74 76.22Q47.02 76.76 47.32 77.16Q47.62 77.56 48.18 77.56Q49.38 77.56 50.02 76.02Q50.66 74.48 50.66 70.92V46.88Q50.66 45.72 50.38 45.14Q50.1 44.56 49.3 44.34Q48.5 44.12 46.9 44.12Q46.82 44.12 46.82 43.88Q46.82 43.64 46.9 43.64Q48.1 43.64 49.44 43.7Q50.78 43.76 52.22 43.76Q53.54 43.76 54.64 43.7Q55.74 43.64 56.62 43.64Z";
 document.getElementById('J').setAttribute('d',J);document.querySelectorAll('.Jf').forEach(p=>p.setAttribute('d',J));
 const C=[['nuit','Nuit Royale','Cérémonie',"Velours bleu nuit et broderies d'or",'#0f1a3d'],['emeraude','Émeraude','Signature','Vert émeraude, perlage noir','#0d4a38'],['majorelle','Majorelle','Cérémonie','Bleu Majorelle, motifs floraux dorés','#123c8c'],['jade','Jade','Intemporel','Vert jade et broderies argentées','#0f5c58'],['grenat','Grenat','Cérémonie',"Rouge grenat et arabesques d'or",'#6c1324'],['fuchsia','Fuchsia Impérial','Signature','Fuchsia profond, galons dorés','#86124f'],['safran','Safran','Signature','Orange safran, broderies dorées','#a6401a'],['lilas','Lilas','Intemporel','Crêpe lilas, broderies ton sur ton','#56528f']];
-const INTRO=2.2,D=2.5,OUT=3.2,TOTAL=INTRO+C.length*D+OUT;
+const INTRO=2.2,D=2.2,OUT=3.2,TOTAL=INTRO+C.length*D+OUT;
 const $=id=>document.getElementById(id);
 $('looks').innerHTML=C.map(c=>`<img class="look" src="img/${c[0]}.webp">`).join('');
 const looks=[...document.querySelectorAll('.look')];
@@ -88,6 +89,8 @@ const mix=(a,b,k)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.roun
 const shade=(rgb,k)=>rgb.replace(/\d+/g,v=>Math.round(k>0?+v+(255-v)*k:+v*(1+k)));
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 const io=x=>x<=0?0:x>=1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const patSet=(el,key)=>{if(el.dataset.k!==key){const m=JOLYA_MOTIFS[key];el.style.backgroundImage=m.url;el.style.backgroundSize=m.w*1.25+'px '+m.h*1.25+'px';el.dataset.k=key}};
+function setPat(el,key,o,t){patSet(el,key);el.style.opacity=o;el.style.backgroundPosition=`${t*5}px ${t*3}px`}
 function render(t){
  // intro
  const ip=t/INTRO;
@@ -102,7 +105,7 @@ function render(t){
  const col=mix(pc[4],c[4],k);
  $('bg').style.background=`radial-gradient(ellipse 75% 55% at 50% 50%,${shade(col,.18)},${col} 60%,${shade(col,-.4)} 100%)`;
  const mx=Math.sin(t*.7)*.45,my=Math.cos(t*.5)*.35;
- $('arch').style.transform=`translateX(${-mx*14}px)`;$('pat').style.backgroundPosition=`${t*5}px ${t*3}px`;$('ray').style.opacity=.75+Math.sin(t*.9)*.25;
+ $('arch').style.transform=`translateX(${-mx*14}px)`;setPat($('patA'),pc[0],(1-k)*.15,t);setPat($('patB'),c[0],k*.15,t);$('ray').style.opacity=.75+Math.sin(t*.9)*.25;
  looks.forEach((im,j)=>{
   let x=60,o=0,sc=.82,ro=6;
   if(j===i){const e=i===0?ease(u/.8):io(u/.85);x=60*(1-e);o=Math.min(1,e*1.6);sc=.82+.18*e;ro=6*(1-e)}
@@ -129,8 +132,6 @@ function render(t){
  $('outro').querySelector('.big').style.opacity=ease((ot-.6)/.6);
  $('outro').querySelector('.sub').style.opacity=ease((ot-1.2)/.6);
 }
-const tile=`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='144' viewBox='0 0 96 144'><g fill='none' stroke='#f6f1e8' stroke-width='1.6'><path d='M48 0C48 36 0 36 0 72S48 108 48 144M48 0C48 36 96 36 96 72S48 108 48 144'/><circle cx='48' cy='72' r='3'/><circle cx='0' cy='0' r='3'/><circle cx='96' cy='0' r='3'/><circle cx='0' cy='144' r='3'/><circle cx='96' cy='144' r='3'/></g></svg>`;
-document.getElementById('pat').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
 if(location.hash==='#pro'){const o=document.getElementById('outro');o.querySelector('.big').innerHTML='Votre marque mérite<br>un site comme celui-ci';o.querySelector('.sub').textContent='Site vitrine réalisé pour JOLYA CAFTAN · Lien en bio';}
 window.TOTAL=TOTAL;window.render=render;
 document.querySelectorAll('#outro g path').forEach(p=>{p.classList.add('l');p.style.strokeDasharray=400});
